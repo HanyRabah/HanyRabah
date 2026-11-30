@@ -87,6 +87,22 @@ export default function LearnHome() {
           </div>
         </section>
 
+        <section className="mb-16">
+          <h2 className="mb-6 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Version changelogs</h2>
+          <Link
+            href="/learn/changelogs"
+            className="group block rounded-xl border border-border/50 bg-card p-5 transition hover:border-theme-primary/40 hover:shadow-lg hover:shadow-theme-primary/5"
+          >
+            <div className="mb-2 flex items-baseline justify-between gap-3">
+              <h3 className="text-lg font-semibold text-foreground">React, Next.js, Node</h3>
+              <span className="shrink-0 text-xs text-muted-foreground">11 versions</span>
+            </div>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              What changed per major version, in plain language. Breaking changes, migration notes, and the official link.
+            </p>
+          </Link>
+        </section>
+
         <section>
           <h2 className="mb-6 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Roadmaps</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

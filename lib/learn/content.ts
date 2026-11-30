@@ -80,9 +80,25 @@ function walk(dir: string, rel: string[] = []): string[] {
   return out;
 }
 
-export function listDocs(kind: 'topics' | 'roadmaps' = 'topics'): Doc[] {
+export function listDocs(kind: 'topics' | 'roadmaps' | 'changelogs' = 'topics'): Doc[] {
   const base = path.join(ROOT, kind);
   return walk(base).map((slugStr) => loadDoc([kind, ...slugStr.split('/')]));
+}
+
+export interface ChangelogEntry {
+  tech: 'react' | 'nextjs' | 'node';
+  version: string;
+  title: string;
+  released?: string;
+  body: string;
+}
+
+export function listChangelogs(): ChangelogEntry[] {
+  const docs = listDocs('changelogs');
+  return docs.map((d) => {
+    const m = d.meta as unknown as { tech: ChangelogEntry['tech']; version: string; released?: string };
+    return { tech: m.tech, version: m.version, title: d.meta.title, released: m.released, body: d.body };
+  });
 }
 
 export function loadDoc(slug: string[]): Doc {
