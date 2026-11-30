@@ -1,9 +1,38 @@
 // ponytail: minimal inline MD renderer. Headings, lists, code fences, inline code, links, bold, italic, paragraphs.
-// Swap for react-markdown + remark-gfm + rehype-highlight when tables / syntax themes are needed.
+// Swap for react-markdown + remark-gfm when tables are needed. Code highlighting uses shiki (see renderMarkdown).
 import React from 'react';
+import { codeToHtml } from 'shiki';
+import CodeBlock from '@/components/LearnCodeBlock';
 
 function escape(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+export function slugify(s: string): string {
+  return s.toLowerCase().trim()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+}
+
+export interface Heading { id: string; text: string; level: 2 | 3 }
+
+export function extractHeadings(src: string): Heading[] {
+  const out: Heading[] = [];
+  const used = new Map<string, number>();
+  for (const line of src.split('\n')) {
+    const m = line.match(/^(##|###)\s+(.+)$/);
+    if (!m) continue;
+    const level = m[1].length as 2 | 3;
+    const text = m[2].replace(/\*\*|\*|`/g, '').trim();
+    let id = slugify(text);
+    const n = (used.get(id) ?? 0) + 1;
+    used.set(id, n);
+    if (n > 1) id = `${id}-${n}`;
+    out.push({ id, text, level });
+  }
+  return out;
 }
 
 function inline(s: string): string {
@@ -15,26 +44,45 @@ function inline(s: string): string {
   return out;
 }
 
-export function renderMarkdown(src: string): React.ReactNode {
+export async function renderMarkdown(src: string): Promise<React.ReactNode> {
   const lines = src.split('\n');
   const nodes: React.ReactNode[] = [];
   let i = 0;
   let key = 0;
   const K = () => `md-${key++}`;
+  const headingIds = new Map<string, number>();
 
   while (i < lines.length) {
     const line = lines[i];
 
     if (line.startsWith('```')) {
-      const lang = line.slice(3).trim();
+      // Parse fence info: ```lang title="path/to/file.ts"
+      const info = line.slice(3).trim();
+      const titleMatch = info.match(/title=["']([^"']+)["']/);
+      const title = titleMatch?.[1];
+      const lang = info.replace(/title=["'][^"']+["']/, '').trim() || 'text';
       const buf: string[] = [];
       i++;
       while (i < lines.length && !lines[i].startsWith('```')) { buf.push(lines[i]); i++; }
       i++;
+      const raw = buf.join('\n');
+      let html = '';
+      try {
+        html = await codeToHtml(raw, {
+          lang,
+          themes: { dark: 'github-dark', light: 'github-light' },
+          defaultColor: false, // emit CSS vars so our theme toggle switches themes
+        });
+      } catch {
+        // Unknown lang: fall back to plain text with the same theme shape.
+        html = await codeToHtml(raw, {
+          lang: 'text',
+          themes: { dark: 'github-dark', light: 'github-light' },
+          defaultColor: false,
+        });
+      }
       nodes.push(
-        <pre key={K()} className="my-4 overflow-x-auto rounded-lg border border-border/50 bg-muted/40 p-4 text-sm">
-          <code className={`language-${lang} text-foreground`}>{buf.join('\n')}</code>
-        </pre>
+        <CodeBlock key={K()} title={title} lang={lang} raw={raw} html={html} />
       );
       continue;
     }
@@ -45,12 +93,22 @@ export function renderMarkdown(src: string): React.ReactNode {
       const text = h[2];
       const Tag = (`h${level}`) as 'h1' | 'h2' | 'h3' | 'h4';
       const cls = [
-        'mt-10 mb-4 text-3xl font-semibold tracking-tight text-foreground',
-        'mt-8 mb-3 text-2xl font-semibold tracking-tight text-foreground',
-        'mt-6 mb-2 text-xl font-semibold text-foreground',
-        'mt-4 mb-2 text-lg font-semibold text-foreground',
+        'mt-10 mb-4 text-3xl font-semibold tracking-tight text-foreground scroll-mt-24',
+        'mt-10 mb-3 text-2xl font-semibold tracking-tight text-foreground scroll-mt-24',
+        'mt-8 mb-2 text-xl font-semibold text-foreground scroll-mt-24',
+        'mt-6 mb-2 text-lg font-semibold text-foreground scroll-mt-24',
       ][level - 1];
-      nodes.push(<Tag key={K()} className={cls} dangerouslySetInnerHTML={{ __html: inline(text) }} />);
+      // Only H2/H3 get IDs (TOC targets).
+      let id: string | undefined;
+      if (level === 2 || level === 3) {
+        const plain = text.replace(/\*\*|\*|`/g, '').trim();
+        let s = slugify(plain);
+        const n = (headingIds.get(s) ?? 0) + 1;
+        headingIds.set(s, n);
+        if (n > 1) s = `${s}-${n}`;
+        id = s;
+      }
+      nodes.push(<Tag key={K()} id={id} className={cls} dangerouslySetInnerHTML={{ __html: inline(text) }} />);
       i++;
       continue;
     }

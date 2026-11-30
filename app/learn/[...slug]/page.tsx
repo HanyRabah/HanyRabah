@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { allSlugs, listDocs, loadDoc } from '@/lib/learn/content';
-import { renderMarkdown } from '@/lib/learn/markdown';
+import { renderMarkdown, extractHeadings } from '@/lib/learn/markdown';
+import { ReadingProgress, Toc, PrevNext } from '@/components/LearnReadingUI';
 
 interface Props { params: Promise<{ slug: string[] }> }
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LearnDoc({ params }: Props) {
   const { slug } = await params;
 
+  // Topic index view: /learn/topics/<topic>
   if (slug.length === 2 && slug[0] === 'topics') {
     const topic = slug[1];
     const docs = listDocs('topics').filter((d) => d.slug[1] === topic);
@@ -67,13 +69,33 @@ export default async function LearnDoc({ params }: Props) {
     );
   }
 
+  // Doc view
   let doc;
   try { doc = loadDoc(slug); } catch { notFound(); }
+
+  // Prev/next within same topic
+  const siblings = listDocs('topics')
+    .filter((d) => d.meta.topic === doc.meta.topic)
+    .sort((a, b) => (a.meta.order ?? 999) - (b.meta.order ?? 999));
+  const idx = siblings.findIndex((d) => d.slug.join('/') === doc.slug.join('/'));
+  const prev = idx > 0 ? siblings[idx - 1] : null;
+  const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
+  const toHref = (d: typeof doc) => ({ href: `/learn/${d.slug.join('/')}`, title: d.meta.title });
+
+  const headings = extractHeadings(doc.body);
+  const body = await renderMarkdown(doc.body);
+
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-3xl px-6 pt-24 pb-16">
-        <Link href={`/learn/topics/${doc.meta.topic}`} className="mb-6 inline-block text-sm text-theme-primary hover:text-theme-secondary">← {doc.meta.topic}</Link>
-        <article>
+      <ReadingProgress />
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 pt-24 pb-16 lg:grid-cols-[1fr_220px]">
+        <article className="min-w-0">
+          <nav className="mb-6 flex items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb">
+            <Link href="/learn" className="hover:text-theme-primary">Learn</Link>
+            <span>/</span>
+            <Link href={`/learn/topics/${doc.meta.topic}`} className="capitalize hover:text-theme-primary">{doc.meta.topic}</Link>
+          </nav>
+
           <header className="mb-10 border-b border-border/50 pb-6">
             <h1 className="mb-3 text-4xl font-semibold tracking-tight">{doc.meta.title}</h1>
             <div className="flex flex-wrap gap-2 text-xs">
@@ -81,11 +103,45 @@ export default async function LearnDoc({ params }: Props) {
               {(doc.meta.tags ?? []).map((t) => <span key={t} className="rounded bg-theme-primary/10 px-2 py-1 text-theme-primary">{t}</span>)}
             </div>
           </header>
-          <div>{renderMarkdown(doc.body)}</div>
+
+          <div className="learn-prose max-w-[68ch] text-[17px] leading-[1.75]">
+            {body}
+          </div>
+
+          {doc.meta.references && doc.meta.references.length > 0 && (
+            <section className="mt-16 border-t border-border/50 pt-6">
+              <h2 className="mb-4 text-xl font-semibold text-foreground">References</h2>
+              <ul className="space-y-2 text-sm">
+                {doc.meta.references.map((r, j) => (
+                  <li key={j}>
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-theme-primary hover:text-theme-secondary"
+                    >
+                      {r.title}
+                    </a>
+                    {r.source && <span className="ml-2 text-xs text-muted-foreground">{r.source}</span>}
+                    <span className="ml-1 inline-block text-xs text-muted-foreground" aria-hidden>↗</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <PrevNext prev={prev ? toHref(prev) : null} next={next ? toHref(next) : null} />
+
+          <footer className="mt-12 border-t border-border/50 pt-6 text-sm text-muted-foreground">
+            Found a mistake? <a className="text-theme-primary hover:text-theme-secondary" href={`https://github.com/HanyRabah/HanyRabah/edit/main/content/learn/${doc.slug.join('/')}.md`}>Edit on GitHub</a>.
+          </footer>
         </article>
-        <footer className="mt-16 border-t border-border/50 pt-6 text-sm text-muted-foreground">
-          Found a mistake? <a className="text-theme-primary hover:text-theme-secondary" href={`https://github.com/HanyRabah/HanyRabah/edit/main/content/learn/${doc.slug.join('/')}.md`}>Edit on GitHub</a>.
-        </footer>
+
+        <aside className="hidden lg:block">
+          <div className="sticky top-24">
+            <Toc items={headings} />
+          </div>
+        </aside>
       </div>
     </main>
   );

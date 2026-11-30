@@ -4,6 +4,12 @@ import path from 'node:path';
 // ponytail: fs + simple frontmatter parser, no gray-matter dep. Swap if frontmatter gets complex.
 const ROOT = path.join(process.cwd(), 'content', 'learn');
 
+export interface Reference {
+  title: string;
+  url: string;
+  source?: string;
+}
+
 export interface DocMeta {
   title: string;
   topic: string;
@@ -11,6 +17,8 @@ export interface DocMeta {
   position?: string[];
   tags?: string[];
   order?: number;
+  references?: Reference[];
+  updated?: string;
 }
 
 export interface Doc {
@@ -23,7 +31,29 @@ function parseFrontmatter(raw: string): { meta: DocMeta; body: string } {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) return { meta: { title: 'Untitled', topic: 'misc' }, body: raw };
   const meta: Record<string, unknown> = {};
-  for (const line of m[1].split('\n')) {
+  const lines = m[1].split('\n');
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    // Multi-line list: `references:` followed by `  - Title | url [| source]`
+    const listHead = line.match(/^(\w+):\s*$/);
+    if (listHead) {
+      const key = listHead[1];
+      const items: unknown[] = [];
+      while (i + 1 < lines.length && /^\s+-\s+/.test(lines[i + 1])) {
+        const item = lines[++i].replace(/^\s+-\s+/, '').trim();
+        if (key === 'references') {
+          const parts = item.split('|').map(s => s.trim().replace(/^["']|["']$/g, ''));
+          if (parts[1]) items.push({ title: parts[0], url: parts[1], source: parts[2] });
+        } else {
+          items.push(item.replace(/^["']|["']$/g, ''));
+        }
+      }
+      meta[key] = items;
+      continue;
+    }
+
     const kv = line.match(/^(\w+):\s*(.+)$/);
     if (!kv) continue;
     const [, k, v] = kv;

@@ -294,3 +294,29 @@
     overflow: hidden;
   }
 }
+
+/* Shiki dual-theme: pick dark vars under .dark, light vars otherwise.
+   Shiki emits each span with --shiki-light / --shiki-dark CSS vars when
+   defaultColor:false. These rules bind the active one. */
+.learn-code .shiki,
+.learn-code .shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+.dark .learn-code .shiki,
+.dark .learn-code .shiki span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+  text-decoration: var(--shiki-dark-text-decoration);
+}
+.learn-code pre.shiki {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+}
