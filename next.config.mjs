@@ -22,8 +22,31 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
   },
+  async rewrites() {
+    // learn.hanyrabah.com/* serves /learn/* internally (invisible to visitor)
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'learn.hanyrabah.com' }],
+        destination: '/learn/:path*',
+      },
+    ];
+  },
   async redirects() {
     return [
+      // Canonicalize apex /learn → learn subdomain
+      {
+        source: '/learn/:path*',
+        has: [{ type: 'host', value: 'hanyrabah.com' }],
+        destination: 'https://learn.hanyrabah.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/learn/:path*',
+        has: [{ type: 'host', value: 'www.hanyrabah.com' }],
+        destination: 'https://learn.hanyrabah.com/:path*',
+        permanent: true,
+      },
       // Work redirects
       {
         source: '/projects',
