@@ -5,6 +5,9 @@ seniority: senior
 tags: [testing, culture]
 order: 2
 updated: 2026-11-30
+references:
+  - Kent C. Dodds - Testing Trophy | https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications | Kent C. Dodds
+  - Playwright - Best Practices | https://playwright.dev/docs/best-practices | Official
 ---
 
 Mandating 80% coverage on day one makes the team hate tests and hate you. Here is the sequence that works.

@@ -5,6 +5,9 @@ seniority: senior
 tags: [security, auth]
 order: 2
 updated: 2026-11-30
+references:
+  - OWASP - JWT Security Cheat Sheet | https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html | OWASP
+  - OWASP - HTTP Security Headers | https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html | OWASP
 ---
 
 Tokens are the first thing attackers go for and the thing most tutorials get wrong. Here is the pattern that holds up.

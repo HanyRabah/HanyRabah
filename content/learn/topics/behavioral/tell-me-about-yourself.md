@@ -5,6 +5,8 @@ seniority: mid
 tags: [intro, pitch]
 order: 1
 updated: 2026-11-30
+references:
+  - Rands - The Introduction | https://randsinrepose.com/archives/the-introduction/ | Michael Lopp
 ---
 
 The first question in most interviews. Do not ramble. Do not recite your CV. Give a 60-second pitch that invites the next question.

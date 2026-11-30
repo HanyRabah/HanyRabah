@@ -4,6 +4,10 @@ topic: javascript
 seniority: mid
 tags: [async, performance]
 order: 6
+references:
+  - Jake Archibald - In the Loop | https://www.youtube.com/watch?v=cCOL7MC4Pl0 | Talk
+  - MDN - Event loop | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop | MDN
+  - JavaScript Visualized: Event Loop | https://dev.to/lydiahallie/javascript-visualized-event-loop-3dif | Lydia Hallie
 ---
 
 JS is single-threaded. The event loop coordinates the call stack with two queues.

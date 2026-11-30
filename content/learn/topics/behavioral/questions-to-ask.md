@@ -5,6 +5,8 @@ seniority: mid
 tags: [interviewing]
 order: 3
 updated: 2026-11-30
+references:
+  - Julia Evans - Questions to ask in interviews | https://jvns.ca/blog/2013/12/30/questions-im-asking-in-interviews/ | Julia Evans
 ---
 
 "Any questions for us?" is not a formality. It is one of the strongest signals the interviewer takes back to the hiring loop. Pick 3 or 4, write them down, read from your notes without apology.

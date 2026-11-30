@@ -4,6 +4,9 @@ topic: javascript
 seniority: mid
 tags: [async]
 order: 7
+references:
+  - MDN - Using Promises | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises | MDN
+  - MDN - async function | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function | MDN
 ---
 
 async/await is syntactic sugar over Promises. An `async` function always returns a Promise, and `await` pauses the function until the Promise settles. Nothing new under the hood.
@@ -57,7 +60,7 @@ async function foo() {
 
 ## Combinators worth knowing
 
-- `Promise.all(arr)` — all or none. One rejection rejects the whole thing.
-- `Promise.allSettled(arr)` — wait for all, always resolves. Use when some failures are acceptable.
-- `Promise.race(arr)` — first to settle, fulfill or reject.
-- `Promise.any(arr)` — first to fulfill. Ignores rejections unless all fail.
+- `Promise.all(arr)` - all or none. One rejection rejects the whole thing.
+- `Promise.allSettled(arr)` - wait for all, always resolves. Use when some failures are acceptable.
+- `Promise.race(arr)` - first to settle, fulfill or reject.
+- `Promise.any(arr)` - first to fulfill. Ignores rejections unless all fail.

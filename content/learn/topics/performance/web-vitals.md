@@ -5,6 +5,9 @@ seniority: mid
 tags: [web-vitals, core-web-vitals]
 order: 1
 updated: 2026-11-30
+references:
+  - web.dev - Core Web Vitals | https://web.dev/articles/vitals | Google
+  - INP - the new responsiveness metric | https://web.dev/articles/inp | web.dev
 ---
 
 Three metrics Google ranks on and that users actually feel. Each one has its own cause and its own fix.

@@ -5,6 +5,9 @@ seniority: mid
 tags: [rsc, app-router]
 order: 3
 updated: 2026-11-30
+references:
+  - Server and Client Components | https://nextjs.org/docs/app/getting-started/server-and-client-components | Next.js
+  - When to use Server vs Client Components | https://leerob.io/blog/using-nextjs | Lee Robinson
 ---
 
 App Router defaults to Server Components. Client Components opt in with `"use client"`. Picking right keeps your bundle small and your data layer honest.

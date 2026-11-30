@@ -5,6 +5,9 @@ seniority: mid
 tags: [hooks, performance]
 order: 1
 updated: 2026-11-30
+references:
+  - useMemo - React docs | https://react.dev/reference/react/useMemo | React
+  - Before You memo() | https://overreacted.io/before-you-memo/ | Dan Abramov
 ---
 
 Three tools that all claim to be about "performance." The truth: they each guard a different thing, and wrapping everything reflexively makes profiling harder, not easier.

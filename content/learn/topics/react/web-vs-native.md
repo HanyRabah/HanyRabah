@@ -5,6 +5,9 @@ seniority: mid
 tags: [react-native, cross-platform]
 order: 4
 updated: 2026-11-30
+references:
+  - React Native - Core Components | https://reactnative.dev/docs/intro-react-native-components | Official
+  - Expo Router docs | https://docs.expo.dev/router/introduction/ | Expo
 ---
 
 They share the component model and hooks. Everything else is different enough to reset your assumptions.

@@ -4,6 +4,9 @@ topic: javascript
 seniority: junior
 tags: [scope, closures]
 order: 2
+references:
+  - MDN - Scope | https://developer.mozilla.org/en-US/docs/Glossary/Scope | MDN
+  - You Don't Know JS: Scope & Closures | https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/scope-closures/README.md | Kyle Simpson
 ---
 
 Four kinds of scope. Lexical scope is the one that keeps paying rent.

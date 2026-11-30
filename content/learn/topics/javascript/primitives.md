@@ -4,6 +4,9 @@ topic: javascript
 seniority: junior
 tags: [types]
 order: 10
+references:
+  - MDN - Primitive | https://developer.mozilla.org/en-US/docs/Glossary/Primitive | MDN
+  - MDN - Data types | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures | MDN
 ---
 
 **Seven primitives**: `string`, `number`, `boolean`, `null`, `undefined`, `symbol`, `bigint`.

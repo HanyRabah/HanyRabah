@@ -5,6 +5,9 @@ seniority: senior
 tags: [component-design, api-design]
 order: 1
 updated: 2026-11-30
+references:
+  - TanStack Table | https://tanstack.com/table/latest | Official
+  - WAI-ARIA - Table Pattern | https://www.w3.org/WAI/ARIA/apg/patterns/table/ | W3C
 ---
 
 A common whiteboard prompt. The trap is diving into code before asking two questions.

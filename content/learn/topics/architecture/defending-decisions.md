@@ -5,6 +5,8 @@ seniority: senior
 tags: [leadership, decisions]
 order: 1
 updated: 2026-11-30
+references:
+  - ADR GitHub organization | https://adr.github.io/ | Reference
 ---
 
 "Tell me about an architecture decision you own and would defend." Half the interview rides on this answer being specific, honest, and self-aware.

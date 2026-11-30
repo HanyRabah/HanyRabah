@@ -5,6 +5,8 @@ seniority: junior
 tags: [framework]
 order: 2
 updated: 2026-11-30
+references:
+  - Next.js - Why Next.js? | https://nextjs.org/docs/app/getting-started | Next.js
 ---
 
 React is a **library** for building UIs. Components, state, reconciliation. That is it. You bring your own router, bundler, data fetching, SSR setup.

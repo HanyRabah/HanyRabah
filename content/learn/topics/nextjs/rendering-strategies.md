@@ -5,6 +5,9 @@ seniority: senior
 tags: [rendering, performance]
 order: 4
 updated: 2026-11-30
+references:
+  - Next.js - Partial Prerendering | https://nextjs.org/docs/app/getting-started/partial-prerendering | Next.js
+  - Next.js - Caching | https://nextjs.org/docs/app/guides/caching | Next.js
 ---
 
 Four strategies, one question: how fresh does this page need to be, and who sees it?

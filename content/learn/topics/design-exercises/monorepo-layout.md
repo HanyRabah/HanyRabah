@@ -5,6 +5,9 @@ seniority: senior
 tags: [monorepo, architecture]
 order: 2
 updated: 2026-11-30
+references:
+  - Turborepo docs | https://turborepo.com/docs | Official
+  - Monorepo.tools | https://monorepo.tools/ | Reference
 ---
 
 Prompt: three Next.js apps, one shared design system. Draw the folder structure.

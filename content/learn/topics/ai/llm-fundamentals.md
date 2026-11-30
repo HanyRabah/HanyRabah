@@ -5,6 +5,9 @@ seniority: mid
 tags: [llm, foundations]
 order: 2
 updated: 2026-11-30
+references:
+  - Anthropic - Prompt engineering overview | https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview | Anthropic
+  - Simon Willison - LLM notes | https://simonwillison.net/tags/llms/ | Simon Willison
 ---
 
 Four concepts you need to speak about fluently before any AI interview.

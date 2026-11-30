@@ -5,6 +5,9 @@ seniority: mid
 tags: [money, numbers, correctness]
 order: 1
 updated: 2026-11-30
+references:
+  - Dinero.js docs | https://v2.dinerojs.com/docs/core-concepts/why-dinero | Official
+  - IEEE 754 - floating point pitfalls | https://0.30000000000000004.com/ | Reference
 ---
 
 JS `Number` is IEEE 754 double-precision float. `0.1 + 0.2 === 0.30000000000000004`. Over millions of transactions, rounding errors compound and auditors notice.

@@ -4,6 +4,9 @@ topic: javascript
 seniority: junior
 tags: [equality, coercion]
 order: 8
+references:
+  - MDN - Equality comparisons | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness | MDN
+  - dorey/JavaScript-Equality-Table | https://dorey.github.io/JavaScript-Equality-Table/ | Visual
 ---
 
 `===` is strict equality. Same type, same value, no coercion.

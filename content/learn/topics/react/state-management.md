@@ -5,6 +5,10 @@ seniority: mid
 tags: [state, architecture]
 order: 3
 updated: 2026-11-30
+references:
+  - TanStack Query - Overview | https://tanstack.com/query/latest/docs/framework/react/overview | Official
+  - Zustand - Introduction | https://zustand.docs.pmnd.rs/getting-started/introduction | Official
+  - You Might Not Need Redux | https://medium.com/@dan_abramov/you-might-not-need-redux-be46360cf367 | Dan Abramov
 ---
 
 Most "state" questions are actually "what kind of state is this" questions. Four tools, four jobs.

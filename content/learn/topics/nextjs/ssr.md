@@ -5,6 +5,9 @@ seniority: mid
 tags: [ssr, rendering]
 order: 1
 updated: 2026-11-30
+references:
+  - Next.js - Rendering overview | https://nextjs.org/docs/app/getting-started/partial-prerendering | Next.js
+  - Next.js - Server Components | https://nextjs.org/docs/app/getting-started/server-and-client-components | Next.js
 ---
 
 The short version: request hits the server, the server renders HTML, the browser paints it, then React hydrates.

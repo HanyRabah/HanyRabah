@@ -5,6 +5,9 @@ seniority: senior
 tags: [react, websockets]
 order: 2
 updated: 2026-11-30
+references:
+  - TanStack Virtual | https://tanstack.com/virtual/latest | Official
+  - useTransition - React docs | https://react.dev/reference/react/useTransition | React
 ---
 
 The interview version: "trading or payments table, thousands of rows updating per second." The real version: any dashboard that streams.

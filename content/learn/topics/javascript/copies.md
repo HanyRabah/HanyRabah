@@ -4,6 +4,9 @@ topic: javascript
 seniority: mid
 tags: [objects, immutability]
 order: 9
+references:
+  - MDN - structuredClone() | https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone | MDN
+  - MDN - Object.assign() | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign | MDN
 ---
 
 **Shallow copy** duplicates the top level. Nested objects are still shared references.
@@ -12,16 +15,16 @@ order: 9
 const a = { x: 1, nested: { y: 2 } };
 const b = { ...a };
 b.nested.y = 99;
-a.nested.y; // 99 — shared reference
+a.nested.y; // 99 - shared reference
 ```
 
 Shallow options: spread, `Object.assign`, `arr.slice()`.
 
 **Deep copy** duplicates nested objects too.
 
-- `structuredClone(obj)` — native, modern, handles Dates, Maps, Sets, cyclic refs. The default choice in 2026.
-- `JSON.parse(JSON.stringify(obj))` — works for plain data, but loses functions, undefined, converts Dates to strings, breaks on Maps and Sets.
-- `lodash.cloneDeep` — if you already have lodash.
+- `structuredClone(obj)` - native, modern, handles Dates, Maps, Sets, cyclic refs. The default choice in 2026.
+- `JSON.parse(JSON.stringify(obj))` - works for plain data, but loses functions, undefined, converts Dates to strings, breaks on Maps and Sets.
+- `lodash.cloneDeep` - if you already have lodash.
 
 ## In React specifically
 

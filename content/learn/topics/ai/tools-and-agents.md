@@ -5,6 +5,9 @@ seniority: mid
 tags: [agents, tools, llm]
 order: 4
 updated: 2026-11-30
+references:
+  - Anthropic - Building effective agents | https://www.anthropic.com/engineering/building-effective-agents | Anthropic
+  - Anthropic - Tool use overview | https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview | Anthropic
 ---
 
 A "tool" is a function the model can decide to call. An "agent" is a loop that lets the model keep calling tools until it is done. Both are simpler than most frameworks make them look.

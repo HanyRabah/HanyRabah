@@ -4,6 +4,9 @@ topic: javascript
 seniority: junior
 tags: [scope, patterns]
 order: 4
+references:
+  - MDN - Closures | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures | MDN
+  - A Complete Guide to useEffect (stale closures section) | https://overreacted.io/a-complete-guide-to-useeffect/ | Dan Abramov
 ---
 
 A closure is a function that remembers variables from the scope where it was created, even after that scope has exited.

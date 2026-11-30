@@ -4,6 +4,9 @@ topic: javascript
 seniority: junior
 tags: [scope, temporal-dead-zone]
 order: 3
+references:
+  - MDN - Hoisting | https://developer.mozilla.org/en-US/docs/Glossary/Hoisting | MDN
+  - JavaScript Visualized: Hoisting | https://dev.to/lydiahallie/javascript-visualized-the-javascript-engine-4cdf | Lydia Hallie
 ---
 
 Hoisting is the engine processing declarations before any code runs. But what gets hoisted varies, and that is where interviews probe.

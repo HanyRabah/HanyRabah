@@ -5,6 +5,9 @@ seniority: mid
 tags: [internals]
 order: 2
 updated: 2026-11-30
+references:
+  - React docs - Preserving and Resetting State | https://react.dev/learn/preserving-and-resetting-state | React
+  - React docs - Rendering Lists (keys) | https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key | React
 ---
 
 A component re-renders when:

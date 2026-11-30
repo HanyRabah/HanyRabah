@@ -5,6 +5,9 @@ seniority: senior
 tags: [workflow, llm, coding]
 order: 1
 updated: 2026-11-30
+references:
+  - Anthropic - Claude Code best practices | https://www.anthropic.com/engineering/claude-code-best-practices | Anthropic
+  - Simon Willison - AI-assisted coding | https://simonwillison.net/tags/ai-assisted-programming/ | Simon Willison
 ---
 
 Every fintech JD in 2026 asks about it. Here is the honest answer that works in interviews and in real work.

@@ -4,6 +4,9 @@ topic: javascript
 seniority: junior
 tags: [functions, binding]
 order: 5
+references:
+  - MDN - this | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this | MDN
+  - You Don't Know JS: this & Object Prototypes | https://github.com/getify/You-Dont-Know-JS/blob/1st-ed/this%20%26%20object%20prototypes/README.md | Kyle Simpson
 ---
 
 `this` is determined by **how a function is called**, not where it was defined. Four rules, in precedence order.
@@ -47,8 +50,8 @@ Arrow functions have no `this` of their own. They inherit it lexically from the 
 ```js
 const obj = { x: 1, get() { return this.x; } };
 const g = obj.get;
-g();        // undefined — rule 4, context lost
-obj.get();  // 1 — rule 3
+g();        // undefined - rule 4, context lost
+obj.get();  // 1 - rule 3
 ```
 
 Passing a method as a callback strips its binding. If you need to preserve it, `.bind()` or wrap in an arrow.

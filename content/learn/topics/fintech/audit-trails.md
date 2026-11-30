@@ -5,6 +5,9 @@ seniority: senior
 tags: [compliance, auditing]
 order: 3
 updated: 2026-11-30
+references:
+  - MDN - IntersectionObserver | https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API | MDN
+  - OWASP - Logging Cheat Sheet | https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html | OWASP
 ---
 
 The regulator question: "prove this user saw the risk disclosure before signing."

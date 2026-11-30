@@ -4,6 +4,9 @@ topic: javascript
 seniority: junior
 tags: [scope, hoisting]
 order: 1
+references:
+  - MDN - var, let, const | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let | MDN
+  - You Don't Know JS: Scope & Closures | https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/scope-closures/README.md | Kyle Simpson
 ---
 
 Three real differences, in order of how often each one bites.

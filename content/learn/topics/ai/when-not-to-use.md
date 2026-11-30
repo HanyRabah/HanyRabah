@@ -5,6 +5,8 @@ seniority: mid
 tags: [cost, latency, correctness]
 order: 6
 updated: 2026-11-30
+references:
+  - Simon Willison - Things LLMs are bad at | https://simonwillison.net/2024/Mar/22/claude-and-chatgpt-case-study/ | Simon Willison
 ---
 
 The pattern of 2025 was "throw an LLM at it." The pattern that holds up is "throw an LLM at it when nothing simpler works."

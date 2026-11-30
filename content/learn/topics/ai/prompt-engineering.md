@@ -5,6 +5,8 @@ seniority: mid
 tags: [prompting, llm]
 order: 5
 updated: 2026-11-30
+references:
+  - Anthropic - Prompt engineering | https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview | Anthropic
 ---
 
 Modern models follow instructions well. Most "prompt engineering" tricks from 2023 are obsolete. These are the handful that still move the needle.

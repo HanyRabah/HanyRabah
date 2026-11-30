@@ -5,6 +5,9 @@ seniority: mid
 tags: [rag, retrieval, embeddings]
 order: 3
 updated: 2026-11-30
+references:
+  - Anthropic - Contextual Retrieval | https://www.anthropic.com/news/contextual-retrieval | Anthropic
+  - OpenAI - Embeddings guide | https://platform.openai.com/docs/guides/embeddings | OpenAI
 ---
 
 Retrieval-Augmented Generation: give the model relevant context at query time so it can answer from your data instead of hallucinating.

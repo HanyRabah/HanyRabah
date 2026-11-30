@@ -4,6 +4,9 @@ topic: typescript
 seniority: mid
 tags: [types, generics]
 updated: 2026-11-30
+references:
+  - TypeScript Handbook - Unions and Intersections | https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types | Official
+  - TypeScript Handbook - Generics | https://www.typescriptlang.org/docs/handbook/2/generics.html | Official
 ---
 
 Both exist to describe "this can be one of several things." The split is simple once you see it: unions pick from a **known, finite** set. Generics preserve a relationship between input and output, whatever the type happens to be.
