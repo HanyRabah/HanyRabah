@@ -1,6 +1,9 @@
 import { withBotId } from 'botid/next/config'
 
 const nextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   images: {
     remotePatterns: [
       {
