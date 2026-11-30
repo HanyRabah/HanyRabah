@@ -22,39 +22,14 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
   },
-  async rewrites() {
-    // learn.hanyrabah.com/* serves /learn/* internally (invisible to visitor)
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'learn.hanyrabah.com' }],
-        destination: '/learn/:path*',
-      },
-    ];
-  },
   async redirects() {
-    // Gate the /learn -> subdomain redirect behind an env flag.
-    // Flip LEARN_SUBDOMAIN_LIVE=1 in Vercel env ONLY after adding the
-    // learn.hanyrabah.com domain in Vercel + CNAME at the registrar.
-    const subdomainLive = process.env.LEARN_SUBDOMAIN_LIVE === '1';
-    const learnRedirects = subdomainLive
-      ? [
-          {
-            source: '/learn/:path*',
-            has: [{ type: 'host', value: 'hanyrabah.com' }],
-            destination: 'https://learn.hanyrabah.com/:path*',
-            permanent: false, // 307 so we can flip back if DNS fails
-          },
-          {
-            source: '/learn/:path*',
-            has: [{ type: 'host', value: 'www.hanyrabah.com' }],
-            destination: 'https://learn.hanyrabah.com/:path*',
-            permanent: false,
-          },
-        ]
-      : [];
     return [
-      ...learnRedirects,
+      // Learn moved to its own subdomain + repo
+      {
+        source: '/learn/:path*',
+        destination: 'https://learn.hanyrabah.com/:path*',
+        permanent: true,
+      },
       // Work redirects
       {
         source: '/projects',

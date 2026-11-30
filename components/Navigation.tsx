@@ -16,7 +16,6 @@ const getActiveSectionFromPath = (pathname: string): string => {
   if (pathname === '/projects') return 'projects';
   if (pathname === '/design') return 'design';
   if (pathname === '/blog') return 'blog';
-  if (pathname.startsWith('/learn')) return 'learn';
   if (pathname.startsWith('/projects/')) return 'projects';
   if (pathname.startsWith('/blog/')) return 'blog';
   if (pathname.startsWith('/design/')) return 'design';
@@ -70,7 +69,7 @@ export function Navigation() {
     { id: 'design', href: '/design', label: 'Design' },
     { id: 'services', href: '/#services', label: 'Services' },
     { id: 'blog', href: '/blog', label: 'Blog' },
-    { id: 'learn', href: '/learn', label: 'Learn' },
+    { id: 'learn', href: 'https://learn.hanyrabah.com', label: 'Learn' },
     { id: 'contact', href: '/#contact', label: 'Contact' },
   ];
 
