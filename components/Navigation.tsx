@@ -81,10 +81,13 @@ export function Navigation() {
             const isActive = activeSection === item.id;
             
             if (item.href) {
+              const isExternal = item.href.startsWith('http');
               return (
                 <Link
                   key={item.id}
                   href={item.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
                   className={`text-sm transition-colors hover:text-theme-primary ${
                     isActive ? 'text-theme-primary font-medium' : 'text-muted-foreground'
                   }`}
