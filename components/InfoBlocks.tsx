@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, Code, Shield, TrendingUp } from "lucide-react";
+import { Briefcase, Code, GraduationCap, Shield, TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 interface InfoBlock {
@@ -47,6 +47,14 @@ export function InfoBlocks() {
       icon: TrendingUp,
       link: "https://handbook.hanyrabah.com/",
       linkText: "Read the handbook",
+    },
+    {
+      id: "learn",
+      title: "Learn — Frontend Interview Notes",
+      content: "A growing handbook of practice questions and cheatsheets I use to prep and to coach engineers — JavaScript, React, Next.js, TypeScript, CSS, security, system design.",
+      icon: GraduationCap,
+      link: "https://learn.hanyrabah.com/",
+      linkText: "Browse the notes",
     },
   ];
 
